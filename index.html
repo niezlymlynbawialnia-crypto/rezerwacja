@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezerwacja urodzin</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f7f7;
+  padding: 20px;
+}
+
+.container {
+  max-width: 420px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+h2 {
+  text-align: center;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+button {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.msg {
+  text-align: center;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Rezerwacja terminu</h2>
+
+<input type="text" placeholder="Imię i nazwisko">
+<input type="tel" placeholder="Telefon">
+
+<label>Data (tylko weekendy)</label>
+<input type="date" id="date">
+
+<label>Godzina</label>
+<select>
+  <option>11:00</option>
+  <option>16:00</option>
+</select>
+
+<button onclick="check()">Zarezerwuj</button>
+
+<div class="msg" id="msg"></div>
+</div>
+
+<script>
+function check(){
+  const d = document.getElementById("date").value;
+  if(!d){
+    msg.innerText = "Wybierz datę";
+    return;
+  }
+
+  const day = new Date(d).getDay();
+
+  if(day !== 6 && day !== 0){
+    msg.innerText = "Można wybrać tylko sobotę lub niedzielę!";
+    return;
+  }
+
+  msg.innerText = "Dziękujemy! Skontaktujemy się w celu potwierdzenia.";
+}
+</script>
+
+</body>
+</html>
